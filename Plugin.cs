@@ -1,23 +1,25 @@
 using BepInEx;
 using BepInEx.Logging;
+using BepInEx.Unity.IL2CPP;
+using SPTushonka.Reflection.Patching;
 
 namespace Gaylatea
 {
     namespace UseLooseLoot
     {
-        [BepInPlugin("com.gaylatea.uselooseloot", "SPT-UseLooseLoot", "1.6.0")]
-        [BepInDependency("com.SPT.core", "4.1.0")]
-        public class Plugin : BaseUnityPlugin
+        [BepInPlugin("com.gaylatea.uselooseloot", "SPT-UseLooseLoot", "1.7.0")]
+        [BepInDependency("com.sptushonka.core", "~5.0.0")]
+        public class Plugin : BasePlugin
         {
-            internal static ManualLogSource logger;
+            internal static ManualLogSource LogSource { get; private set; }
 
-            public Plugin()
+            public override void Load()
             {
-                logger = Logger;
+                LogSource = Log;
 
                 new MakeFoodMedsUsablePatch().Enable();
 
-                Logger.LogInfo($"[UseLooseLoot] Loaded.");
+                ModulePatch.Summarise("UseLooseLoot");
             }
         }
     }
